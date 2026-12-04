@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://de3xpdjajwk4o"]
+
+[ext_resource type="Script" uid="uid://draq61jyacwum" path="res://hands/card.gd" id="1_3xcol"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lywru"]
+size = Vector3(0.188, 0.01, 0.238)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uv48x"]
+size = Vector3(0.188, 0.01, 0.238)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lywru"]
+size = Vector3(0.238, 0.075, 0.273)
+
+[node name="Card" type="RigidBody3D" unique_id=1808031358]
+script = ExtResource("1_3xcol")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1118981658]
+mesh = SubResource("BoxMesh_lywru")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=589289961]
+shape = SubResource("BoxShape3D_uv48x")
+
+[node name="GrabArea3D" type="Area3D" parent="." unique_id=2122880487]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrabArea3D" unique_id=1060694880]
+shape = SubResource("BoxShape3D_lywru")

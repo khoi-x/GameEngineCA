@@ -66,17 +66,22 @@ func _on_grab_area_entered(area: Area3D) -> void:
 	collision_shape.shape.size.y = default_shape_size.y * 5
 	collision_shape.shape.size.x = default_shape_size.x * 3
 	collision_shape.shape.size.z = default_shape_size.z * 3
-	# Find hand controller
-	var node = area
-	for i in range(5):
-		if node.get_parent():
-			node = node.get_parent()
-		else:
-			break
-	hand = node
-	
-	# Calculate offset in PARENT'S local space
-	var hand_local_y = get_parent().to_local(hand.global_position).y
+
+	if area.is_in_group("fake_fingertip"):
+		hand = area
+	else:
+		# Find hand controller
+		var node: Node = area
+		for i in range(5):
+			var p := node.get_parent()
+			if p is Node3D:
+				node = p
+			else:
+				break
+		hand = node as Node3D
+
+	# Same space as _process uses
+	var hand_local_y = to_local(hand.global_position).y
 	grab_offset = $grab.position.y - hand_local_y
 
 func _on_grab_area_exited(area: Area3D) -> void:
