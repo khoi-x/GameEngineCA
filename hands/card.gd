@@ -23,6 +23,7 @@ var last_pos := Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("card")
+	
 	# continuous collision Detection
 	continuous_cd = true
 	# change freeze mode of rigidbody to act like kinematic (controlled by code)
