@@ -2,6 +2,7 @@ class_name Card
 extends RigidBody3D
 
 var text_value := ""
+var word_id := -1
 
 const FOLLOW_SPEED := 15.0
 const MAX_THROW_SPEED := 4.0
@@ -13,7 +14,6 @@ var velocity := Vector3.ZERO
 var last_pos := Vector3.ZERO
 
 # card point to center screen
-#@export var camera: Camera3D
 @export var distance := 10.0
 @export var turn_speed := 8.0
 # shoot speed
@@ -23,7 +23,7 @@ var last_pos := Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("card")
-	
+	$Label3D.text = text_value
 	# continuous collision Detection
 	continuous_cd = true
 	# change freeze mode of rigidbody to act like kinematic (controlled by code)
