@@ -1,0 +1,27 @@
+[
+  { "id": 0,  "irish": "bus",                    "english": "bus",          "category": "noun",       "difficulty": 1 },
+  { "id": 1,  "irish": "stad bus",               "english": "bus stop",     "category": "noun",       "difficulty": 1 },
+  { "id": 2,  "irish": "Bus Átha Cliath",        "english": "Dublin Bus",   "category": "noun",       "difficulty": 2 },
+  { "id": 3,  "irish": "tiománaí",               "english": "driver",       "category": "noun",       "difficulty": 2 },
+  { "id": 4,  "irish": "cárta",                  "english": "card",         "category": "noun",       "difficulty": 1 },
+  { "id": 5,  "irish": "ticéad",                 "english": "ticket",       "category": "noun",       "difficulty": 1 },
+  { "id": 6,  "irish": "doras",                  "english": "door",         "category": "noun",       "difficulty": 1 },
+  { "id": 7,  "irish": "suíochán",               "english": "seat",         "category": "noun",       "difficulty": 2 },
+  { "id": 8,  "irish": "staighre",               "english": "stairs",       "category": "noun",       "difficulty": 2 },
+  { "id": 9,  "irish": "cnaipe stad",            "english": "stop button",  "category": "noun",       "difficulty": 2 },
+  { "id": 10, "irish": "tapáil",                 "english": "tap",          "category": "verb",       "difficulty": 1 },
+  { "id": 11, "irish": "brúigh",                 "english": "press",        "category": "verb",       "difficulty": 2 },
+  { "id": 12, "irish": "suigh síos",             "english": "sit down",     "category": "verb",       "difficulty": 1 },
+  { "id": 13, "irish": "éirigh",                 "english": "get up",       "category": "verb",       "difficulty": 2 },
+  { "id": 14, "irish": "siúil",                  "english": "walk",         "category": "verb",       "difficulty": 2 },
+  { "id": 15, "irish": "tuirling",               "english": "get off",      "category": "verb",       "difficulty": 3 },
+  { "id": 16, "irish": "suas staighre",          "english": "upstairs",     "category": "direction",  "difficulty": 2 },
+  { "id": 17, "irish": "síos staighre",          "english": "downstairs",   "category": "direction",  "difficulty": 2 },
+  { "id": 18, "irish": "dia duit",               "english": "hello",        "category": "expression", "difficulty": 1 },
+  { "id": 19, "irish": "go raibh maith agat",    "english": "thank you",    "category": "expression", "difficulty": 2 },
+  { "id": 20, "irish": "gabh mo leithscéal",     "english": "excuse me",    "category": "expression", "difficulty": 3 },
+  { "id": 21, "irish": "slán",                   "english": "goodbye",      "category": "expression", "difficulty": 1 },
+  { "id": 22, "irish": "maidin mhaith",          "english": "good morning",   "category": "expression", "difficulty": 1 },
+  { "id": 23, "irish": "tráthnóna maith",        "english": "good afternoon", "category": "expression", "difficulty": 1 }
+
+]
