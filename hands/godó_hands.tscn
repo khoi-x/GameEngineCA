@@ -20,8 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="17_f4vkd"]
 [ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="18_njldn"]
 [ext_resource type="Script" uid="uid://dprwrhsfbrl03" path="res://hands/control.gd" id="20_a0joh"]
-[ext_resource type="Script" uid="uid://draq61jyacwum" path="res://hands/card.gd" id="21_7x46j"]
 [ext_resource type="Script" uid="uid://7uliudin1ns2" path="res://hands/enemy.gd" id="22_rno2n"]
+[ext_resource type="Script" uid="uid://ctk66g2gxdp7p" path="res://hands/game_manager.gd" id="24_2sspw"]
+[ext_resource type="PackedScene" uid="uid://cvusdes7myxq" path="res://hands/box.tscn" id="24_osuj2"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uv48x"]
 radius = 0.02
@@ -203,18 +204,6 @@ size = Vector2(100, 100)
 background_mode = 1
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6pum8"]
-friction = 0.8
-
-[sub_resource type="BoxMesh" id="BoxMesh_uv48x"]
-size = Vector3(0.188, 0.01, 0.238)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lywru"]
-size = Vector3(0.188, 0.01, 0.238)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_uv48x"]
-size = Vector3(0.238, 0.075, 0.273)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j2slj"]
 size = Vector3(1, 2.7664795, 4.918274)
@@ -467,23 +456,8 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("20_a0joh")
 
-[node name="Card" type="RigidBody3D" parent="." unique_id=750661377]
-mass = 0.05
-physics_material_override = SubResource("PhysicsMaterial_6pum8")
-script = ExtResource("21_7x46j")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Card" unique_id=1135458935]
-mesh = SubResource("BoxMesh_uv48x")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Card" unique_id=200921739]
-shape = SubResource("BoxShape3D_lywru")
-
-[node name="GrabArea3D" type="Area3D" parent="Card" unique_id=1756561356]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Card/GrabArea3D" unique_id=2011786236]
-shape = SubResource("BoxShape3D_uv48x")
-
 [node name="InvisibleWalls" type="Node3D" parent="." unique_id=2047380895]
+transform = Transform3D(1.3035847, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="RightWall" type="StaticBody3D" parent="InvisibleWalls" unique_id=185087471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6347694, 0, -1.0917007)
@@ -540,6 +514,23 @@ mesh = SubResource("BoxMesh_bh3m6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy/CharacterBody3D" unique_id=1951029019]
 shape = SubResource("BoxShape3D_ji1kx")
+
+[node name="GameManager" type="Node3D" parent="." unique_id=1906479768 node_paths=PackedStringArray("box_anchor", "sequence_label")]
+script = ExtResource("24_2sspw")
+card_scene = ExtResource("7_rno2n")
+box_scene = ExtResource("24_osuj2")
+box_anchor = NodePath("../BoxAnchor")
+box_spacing = 1.2
+sequence_label = NodePath("../SequenceLabel")
+
+[node name="BoxAnchor" type="Marker3D" parent="." unique_id=1905204138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9545358, -2.8355834)
+
+[node name="SequenceLabel" type="Label3D" parent="." unique_id=1327558561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.643279, -2.9300084)
+billboard = 1
+autowrap_mode = 2
+width = 800.0
 
 [connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]

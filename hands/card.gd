@@ -28,8 +28,7 @@ func _ready() -> void:
 	continuous_cd = true
 	# change freeze mode of rigidbody to act like kinematic (controlled by code)
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
-	grab_area.area_entered.connect(_on_grab_entered)
-	grab_area.area_exited.connect(_on_grab_exited)
+
 
 func shoot() -> void:
 	if not carried:

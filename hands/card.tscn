@@ -29,3 +29,6 @@ shape = SubResource("BoxShape3D_lywru")
 transform = Transform3D(1, 0, 0, 0, -0.07398486, 0.9972593, 0, -0.9972593, -0.07398486, 0, 0.016482051, 0)
 pixel_size = 0.0012
 outline_size = 16
+
+[connection signal="area_entered" from="GrabArea3D" to="." method="_on_grab_entered"]
+[connection signal="area_exited" from="GrabArea3D" to="." method="_on_grab_exited"]
