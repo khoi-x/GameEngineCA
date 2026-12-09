@@ -12,12 +12,6 @@ extends XRCamera3D
 
 @onready var reticle: MeshInstance3D = $Reticle
 
-# card drop controls
-@export var card_count := 8
-@export var ring_radius := 0.7    # metres from the player; keep within arm's reach
-@export var drop_height := 0.6    # metres above head level
-@export var drop_interval := 0.12 # seconds between each card
-
 # mouse camera controls
 const SENSITIVITY := 0.003
 var yaw := 0.0
@@ -35,42 +29,7 @@ var finger_distance := 0.0
 var carried_card: Node = null
 
 
-func spawn_card_ring(values: Array = []) -> void:
-	# capture the centre now, so it stays put even if the player moves during the drops
-	var center := global_position
-	for i in card_count:
-		var angle := TAU * i / card_count # angle to place cards in circle, no overlap
-		var offset := Vector3(cos(angle), 0.0, sin(angle)) * ring_radius # where on circle edge
-
-		var card := card_scene.instantiate() as Card
-		if i < values.size():
-			card.text_value = str(values[i])  # set before add_child i.e spawned
-			
-		get_tree().current_scene.add_child(card) # spawn card
-		card.sleeping = false # calculate gravity, sollision and bouncing every physics tick
-
-		card.global_position = center + offset + Vector3.UP * drop_height #  now set cards pos
-		# small random tilt so each one tumbles and lands flat
-		card.rotation = Vector3(randf_range(-0.4, 0.4), randf() * TAU, randf_range(-0.4, 0.4)) # randomize rotation
-		cards.append(card) # add to array
-
-		await get_tree().create_timer(drop_interval).timeout # pause timer so all the cards don't drop at once
-	#await get_tree().create_timer(1.5).timeout
-	#for c in cards:
-	#	print("y=", c.global_position.y, " freeze=", c.freeze, " gravity=", c.gravity_scale, " sleeping=", c.sleeping)
-
-func _update_reticle():
-	var hit := _raycast()
-	if hit:
-		reticle.global_position = hit.position # place where ray ends
-	else:
-		reticle.global_position = global_position + -global_transform.basis.z * 2.0
-		
-
-	# scale with distance so it looks the same size near or far
-	var d := global_position.distance_to(reticle.global_position)
-	reticle.scale = Vector3.ONE * d
-	
+# ---------------- keyboard input ----------------
 # input to pick up card via keyboard
 func _unhandled_input(event):
 	if event is InputEventKey and event.keycode == KEY_SPACE and not event.echo:
@@ -96,6 +55,7 @@ func _raycast() -> Dictionary:
 	query.exclude = [fingertip.get_rid()]
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
+# ---------------- nearest card assist ----------------
 # cover look direction
 func _find_card_in_view(max_angle_deg := 15.0, max_dist := 5.0) -> Node:
 	var forward := -global_transform.basis.z
@@ -120,7 +80,28 @@ func _find_card_near(point: Vector3, radius := 0.35) -> Node:
 			best_dist = d
 			best = c
 	return best
+
+func _update_reticle():
+	var hit := _raycast()
+	if hit:
+		reticle.global_position = hit.position # place where ray ends
+	else:
+		reticle.global_position = global_position + -global_transform.basis.z * 2.0
+
+	# scale with distance so it looks the same size near or far
+	var d := global_position.distance_to(reticle.global_position)
+	reticle.scale = Vector3.ONE * d
+
+func center():
+	var projected = global_basis.z
+	projected.y = 0
+	projected = projected.normalized()
+	var in_front = global_position + (projected * distance_in_front)
 	
+	spawn_in_front.global_position = in_front
+	var y_rotation = global_basis.get_euler().y
+	spawn_in_front.global_basis = Basis(Vector3.UP, y_rotation).scaled(spawn_in_front.scale)
+
 func _press():
 	var hit := _raycast()
 	print("hit: ", hit)
@@ -146,6 +127,8 @@ func _press():
 		finger_distance = global_position.distance_to(hit.position)
 
 func _release():
+	if not is_instance_valid(carried_card): carried_card = null
+	
 	fingertip.global_position = PARKED
 	finger_distance = 0.0
 	if carried_card:
@@ -153,6 +136,8 @@ func _release():
 		carried_card = null
 
 func _process(_delta):
+	if not is_instance_valid(carried_card): carried_card = null
+	
 	_update_reticle()
 	if not pressing:
 		return
@@ -161,20 +146,6 @@ func _process(_delta):
 		carried_card.carry_to(global_position + forward * carry_distance + Vector3.DOWN * 0.1)
 	elif finger_distance > 0.0:
 		fingertip.global_position = global_position + forward * finger_distance
-########################################
-func center():
-	# var y = spawn_in_front.global_position.y
-	# print("Head pos" + str(global_position))
-	var projected = global_basis.z
-	projected.y = 0
-	projected = projected.normalized()
-	var in_front = global_position + (projected * distance_in_front)
-	# in_front.y = y
-	
-	
-	spawn_in_front.global_position = in_front
-	var y_rotation = global_basis.get_euler().y
-	spawn_in_front.global_basis = Basis(Vector3.UP, y_rotation).scaled(spawn_in_front.scale)
 
 func _ready() -> void:
 	reticle.top_level = true
@@ -182,6 +153,4 @@ func _ready() -> void:
 	fingertip.global_position = PARKED
 	await get_tree().process_frame # pause for 1 process frame
 	center()
-	# for later
-	spawn_card_ring(["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"])
 	
