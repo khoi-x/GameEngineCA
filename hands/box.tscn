@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cvusdes7myxq"]
+
+[ext_resource type="Script" uid="uid://dqxvwc4kfx07e" path="res://hands/box.gd" id="1_kpucs"]
+[ext_resource type="PackedScene" uid="uid://8lbsh7sw7p2t" path="res://hands/explosion.tscn" id="2_wxqbn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bh3m6"]
+size = Vector3(0.6, 0.9, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2sspw"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.62352943)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uapm8"]
+transparency = 1
+albedo_color = Color(0.81960785, 0.3019608, 0.36078432, 0.5529412)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j2slj"]
+material = SubResource("StandardMaterial3D_uapm8")
+size = Vector3(0.6, 0.9, 0.2)
+
+[node name="Box" type="Area3D" unique_id=1733065180]
+script = ExtResource("1_kpucs")
+explosion_scene = ExtResource("2_wxqbn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1606762662]
+shape = SubResource("BoxShape3D_bh3m6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1708560706]
+material_override = SubResource("StandardMaterial3D_2sspw")
+mesh = SubResource("BoxMesh_j2slj")
+
+[node name="EnglishLabel" type="Label3D" parent="." unique_id=384963825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+billboard = 2
+
+[node name="IrishLabel" type="Label3D" parent="." unique_id=477626448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
