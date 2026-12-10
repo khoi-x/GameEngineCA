@@ -6,8 +6,6 @@ extends XRCamera3D
 
 @export var fingertip: Area3D
 
-@export var card_scene: PackedScene
-
 @export var carry_distance := 0.2
 
 @onready var reticle: MeshInstance3D = $Reticle
@@ -16,9 +14,6 @@ extends XRCamera3D
 const SENSITIVITY := 0.003
 var yaw := 0.0
 var pitch := 0.0
-
-
-var cards: Array[Card] = []
 
 # Fake fingertips position when not in use
 const PARKED := Vector3(0, -1000, 0)
@@ -104,7 +99,7 @@ func center():
 
 func _press():
 	var hit := _raycast()
-	print("hit: ", hit)
+	#print("hit: ", hit)
 	var node: Node = null
 	if hit:
 		node = hit.collider # get raycast collider node
@@ -115,7 +110,7 @@ func _press():
 		node = _find_card_near(hit.position) if hit else null
 		if node == null:
 			node = _find_card_in_view(25.0)
-	print("cards: ", get_tree().get_nodes_in_group("card").size(), "  picked: ", node)
+	# print("cards: ", get_tree().get_nodes_in_group("card").size(), "  picked: ", node)
 	
 	# carry card if you found card tag and node not null
 	if node and node.is_in_group("card"):
