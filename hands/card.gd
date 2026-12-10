@@ -19,7 +19,9 @@ var last_pos := Vector3.ZERO
 # shoot speed
 @export var shoot_speed := 20.0
 
-@onready var grab_area: Area3D = $GrabArea3D
+# power card
+var is_power := false   # Power card destroys an enemy when shot into it
+var was_shot := false
 
 func _ready() -> void:
 	add_to_group("card")
@@ -28,6 +30,9 @@ func _ready() -> void:
 	continuous_cd = true
 	# change freeze mode of rigidbody to act like kinematic (controlled by code)
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
+	
+	contact_monitor = true
+	max_contacts_reported = 4
 
 
 func shoot() -> void:
@@ -41,7 +46,9 @@ func shoot() -> void:
 		var center := get_viewport().get_visible_rect().size / 2.0
 		var target := cam.project_position(center, distance)
 		dir = (target - global_position).normalized()
-
+		
+	was_shot = true
+	
 	finger = null
 	carried = false
 	set_deferred("freeze", false)
@@ -51,9 +58,12 @@ func shoot() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if carried and event.is_action_pressed("shoot"):
 		shoot()
+	
 
 # called by the camera (fake fingertip) or by real fingers below 
 func begin_carry() -> void:
+	was_shot = false
+	
 	carried = true
 	velocity = Vector3.ZERO
 	last_pos = global_position
@@ -99,3 +109,9 @@ func _physics_process(delta: float) -> void:
 			var target := cam.project_position(center, distance)
 			var look_crosshair := global_transform.looking_at(target, Vector3.UP).basis
 			global_transform.basis = global_transform.basis.slerp(look_crosshair, 1.0 - exp(-turn_speed * delta))
+			
+func _on_body_hit(body: Node) -> void:
+	if is_power and was_shot and body.is_in_group("enemy"):
+		body.destroy()
+		get_tree().get_first_node_in_group("game_manager").power_card_used()
+		queue_free()
