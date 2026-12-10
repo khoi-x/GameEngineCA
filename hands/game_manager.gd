@@ -16,6 +16,14 @@ extends Node3D
 @export var boss_sequence: Array[int] = [13, 11, 9, 14, 8, 19, 15]   # word ids, in order
 @export var sequence_label: Label3D                           # shows the sequence above the boxes
 
+# enemies and powers
+@export var enemy_scene: PackedScene
+@export var enemy_spawn: Node3D        # Marker3D with child Marker3Ds = possible enemy start spots
+@export var enemies_per_round := 4
+@export var power_respawn_time := 2.0  # seconds before a used power card comes back
+@export var floor_height := 0.0        # y of the floor (raycast hits on the floor showed y = 0)
+@export var freeze_time := 5.0         # seconds enemies stay frozen
+
 # card drop
 @export var ring_radius := 0.7
 @export var drop_height := 0.6
@@ -34,8 +42,12 @@ var boss_step := 0             # which word in the sequence the player is on
 var remaining := 0
 var round_cards: Array = []    # spawned cards, so leftovers can be cleared
 var round_boxes: Array = []    # spawned boxes, so leftovers can be cleared
+var round_id := 0              # goes up every round, so old card-drop loops know to stop
+var advancing := false         # true while waiting to start the next round/step
+var freeze_charges := 0        # earned by hitting an enemy with a power card, 1 per hit
 
 func _ready() -> void:
+	add_to_group("game_manager")   # so hand.gd can find the manager
 	words = load_words(words_path)
 	for w in words:
 		words_by_id[int(w.id)] = w
@@ -44,6 +56,7 @@ func _ready() -> void:
 		sequence_label.hide()
 	await get_tree().process_frame   # wait for the XR camera to have its real position
 	start_round()
+	
 
 func load_words(path: String) -> Array:
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -52,12 +65,20 @@ func load_words(path: String) -> Array:
 		return []
 	return JSON.parse_string(file.get_as_text())
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F:
+		try_freeze()   # TEMP: test freeze without VR
 # ---------------- rounds ----------------
 
 func start_round() -> void:
+	round_id += 1
+	advancing = false
 	clear_cards()
 	clear_boxes()
+	clear_enemies()
 	print("Phase: ", Phase.keys()[phase], "  learned: ", learned_count)
+	spawn_enemy()
+	spawn_power_card()
 
 	if phase == Phase.BOSS:
 		start_boss()
@@ -91,6 +112,10 @@ func clear_boxes() -> void:
 			b.queue_free()
 	round_boxes.clear()
 
+func clear_enemies() -> void:
+	for e in get_tree().get_nodes_in_group("enemy"):
+		e.queue_free()
+
 func disable_other_boxes(keep_id: int) -> void:
 	for b in round_boxes:
 		if is_instance_valid(b) and b.word_id != keep_id:
@@ -120,10 +145,14 @@ func spawn_boxes(words_for_boxes: Array, target_id := -1) -> void:
 		box.answered.connect(_on_box_answered)
 
 func spawn_cards(words_for_cards: Array) -> void:
+	var my_round := round_id   # remember which round this drop belongs to
 	var center := get_viewport().get_camera_3d().global_position
 	var order := words_for_cards.duplicate()
 	order.shuffle()   # so the matching cards aren't always in the same spots
 	for i in order.size():
+		# a newer round has started while we were waiting: stop dropping old cards
+		if my_round != round_id:
+			return
 		var w: Dictionary = order[i]
 		var angle := TAU * i / order.size() # angle to place cards in circle, no overlap
 		var offset := Vector3(cos(angle), 0.0, sin(angle)) * ring_radius # where on circle edge
@@ -140,10 +169,66 @@ func spawn_cards(words_for_cards: Array) -> void:
 
 		await get_tree().create_timer(drop_interval).timeout
 
+func spawn_enemy() -> void:
+	if enemy_scene == null or enemy_spawn == null:
+		return
+	# spawn spots = the children of EnemySpawn (or EnemySpawn itself if it has none)
+	var points: Array = enemy_spawn.get_children()
+	if points.is_empty():
+		points = [enemy_spawn]
+	for i in enemies_per_round:
+		var spot: Node3D = points[i % points.size()]   # reuse spots if there are fewer than enemies, if needed
+		var enemy := enemy_scene.instantiate()
+		enemy.speed *= randf_range(0.2, 0.5)   # slightly different speeds so they don't arrive together
+		add_child(enemy)
+		enemy.global_position = spot.global_position
+		enemy.reached_player.connect(_on_enemy_reached_player)
+
+# one POWER card, popped onto the floor right under the player
+func spawn_power_card() -> void:
+	var card := card_scene.instantiate() as Card
+	card.is_power = true
+	card.text_value = "POWER"   # word_id stays -1, so it never matches a box
+	add_child(card)
+	round_cards.append(card)
+	card.sleeping = false
+	var head := get_viewport().get_camera_3d().global_position
+	# same x/z as the player, but just above the floor so it barely drops
+	card.global_position = Vector3(head.x, floor_height + 0.25, head.z)
+
+# called by card.gd when the power card destroys an enemy
+func power_card_used() -> void:
+	freeze_charges += 1   # each power card hit earns one freeze (peace sign)
+	print("Freeze charges: ", freeze_charges)
+	var my_round := round_id
+	await get_tree().create_timer(power_respawn_time).timeout
+	if my_round == round_id:   # don't respawn into a newer round (it already has its own)
+		spawn_power_card()
+
+# ---------------- enemies ----------------
+
+func _on_enemy_reached_player() -> void:
+	if advancing:
+		return
+	print("Caught by enemy")
+	lose("Caught! Back to learning...")
+
+# called by hand.gd on the peace gesture
+func try_freeze() -> void:
+	if freeze_charges <= 0:
+		print("No freeze charges, hit an enemy with a power card first")
+		return
+	freeze_charges -= 1
+	for e in get_tree().get_nodes_in_group("enemy"):
+		e.freeze(freeze_time)
+	print("Enemies frozen, charges left: ", freeze_charges)
+
 # ---------------- answers ----------------
 
 func _on_box_answered(word_id: int, correct: bool) -> void:
 	print("word ", word_id, " correct: ", correct)
+	if advancing:
+		return   # already moving on, ignore anything else until the next round starts
 	if phase == Phase.BOSS:
 		_on_boss_answer(word_id, correct)
 		return
@@ -158,6 +243,7 @@ func _on_box_answered(word_id: int, correct: bool) -> void:
 # track rounds
 	remaining -= 1
 	if remaining == 0:
+		advancing = true
 		disable_other_boxes(word_id)
 		if phase == Phase.LEARN:
 			phase = Phase.TEST
@@ -208,6 +294,7 @@ func update_sequence_label() -> void:
 	sequence_label.text = " -> ".join(parts)
 
 func _on_boss_answer(word_id: int, correct: bool) -> void:
+	advancing = true
 	disable_other_boxes(word_id)
 	if correct:
 		boss_step += 1
@@ -220,14 +307,21 @@ func _on_boss_answer(word_id: int, correct: bool) -> void:
 			await get_tree().create_timer(0.6).timeout
 			clear_boxes()
 			spawn_boss_step()
+			advancing = false
 	else:
 		print("Boss failed")
-		sequence_label.text = "Wrong! Back to learning..."
-		await get_tree().create_timer(2.0).timeout
-		end_boss()
+		lose("Wrong! Back to learning...")
 
 func end_boss() -> void:
 	sequence_label.hide()
 	learned_count = 0
 	phase = Phase.LEARN
 	start_round()
+
+# lose: show a message, reset progress and go back to LEARN (same as failing the boss)
+func lose(message: String) -> void:
+	advancing = true
+	sequence_label.text = message
+	sequence_label.show()
+	await get_tree().create_timer(2.0).timeout
+	end_boss()
