@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bx0gt7iuiw5mo"]
+
+[ext_resource type="Script" uid="uid://cmvscm7l31245" path="res://hands/enemy.gd" id="1_s27w5"]
+[ext_resource type="AudioStream" uid="uid://depay4rm8p1kr" path="res://hands/piano_c.ogg" id="2_6jksy"]
+[ext_resource type="PackedScene" uid="uid://8lbsh7sw7p2t" path="res://hands/explosion.tscn" id="2_r1o6g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pum8"]
+albedo_color = Color(0.7011388, 0, 0.14083412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uv48x"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lywru"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=381365432]
+script = ExtResource("1_s27w5")
+explosion_scene = ExtResource("2_r1o6g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1916099745]
+material_override = SubResource("StandardMaterial3D_6pum8")
+mesh = SubResource("BoxMesh_uv48x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=556122136]
+shape = SubResource("BoxShape3D_lywru")
+
+[node name="Note" type="AudioStreamPlayer3D" parent="." unique_id=1887476853]
+stream = ExtResource("2_6jksy")
