@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cmvscm7l31245" path="res://hands/enemy.gd" id="1_s27w5"]
 [ext_resource type="AudioStream" uid="uid://depay4rm8p1kr" path="res://hands/piano_c.ogg" id="2_6jksy"]
 [ext_resource type="PackedScene" uid="uid://8lbsh7sw7p2t" path="res://hands/explosion.tscn" id="2_r1o6g"]
+[ext_resource type="AudioStream" uid="uid://b0thw8xnxq62m" path="res://hands/v_frezze.ogg" id="4_g6cv4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pum8"]
 albedo_color = Color(0.7011388, 0, 0.14083412, 1)
@@ -26,3 +27,9 @@ shape = SubResource("BoxShape3D_lywru")
 
 [node name="Note" type="AudioStreamPlayer3D" parent="." unique_id=1887476853]
 stream = ExtResource("2_6jksy")
+volume_db = -44.0
+
+[node name="DestroySound" type="AudioStreamPlayer3D" parent="." unique_id=1988262395]
+
+[node name="FreezeSound" type="AudioStreamPlayer3D" parent="." unique_id=1721438478]
+stream = ExtResource("4_g6cv4")

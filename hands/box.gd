@@ -32,11 +32,13 @@ func _on_body_entered(body: Node3D) -> void:
 	var correct: bool = body.word_id == word_id and not is_decoy
 	answered.emit(word_id, correct) # yell result of interaction
 	if correct:
+		$CorrectSound.play()
 		body.queue_free() # free card
 		_explode()
 		await _flash(Color(0, 1, 0, base_color.a))
 		queue_free() # free box
 	else:
+		$WrongSound.play()
 		_flash(Color(1, 0, 0, base_color.a))
 
 func _explode() -> void:

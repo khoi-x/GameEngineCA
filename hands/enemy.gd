@@ -67,6 +67,7 @@ func _play_warning(dist: float, delta: float) -> void:
 func freeze(seconds: float) -> void:
 	frozen_time = seconds
 	mat.albedo_color = Color(0.5, 0.8, 1.0)   # icy blue while frozen
+	$FreezeSound.play()
 
 func destroy() -> void:
 	if explosion_scene:

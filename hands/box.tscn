@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dqxvwc4kfx07e" path="res://hands/box.gd" id="1_kpucs"]
 [ext_resource type="PackedScene" uid="uid://8lbsh7sw7p2t" path="res://hands/explosion.tscn" id="2_wxqbn"]
+[ext_resource type="AudioStream" uid="uid://cjwwdb2v1nam" path="res://hands/hit_click.ogg" id="3_6kkrf"]
+[ext_resource type="AudioStream" uid="uid://722bxx8g2s6t" path="res://hands/hit_mxm3F.ogg" id="4_165sm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bh3m6"]
 size = Vector3(0.6, 0.9, 0.2)
@@ -35,5 +37,13 @@ billboard = 2
 
 [node name="IrishLabel" type="Label3D" parent="." unique_id=477626448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+
+[node name="CorrectSound" type="AudioStreamPlayer3D" parent="." unique_id=717329804]
+stream = ExtResource("3_6kkrf")
+volume_db = 6.0
+
+[node name="WrongSound" type="AudioStreamPlayer3D" parent="." unique_id=815595394]
+stream = ExtResource("4_165sm")
+volume_db = 10.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

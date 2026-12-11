@@ -48,6 +48,7 @@ func shoot() -> void:
 		dir = (target - global_position).normalized()
 		
 	was_shot = true
+	$ShootSound.play()
 	
 	finger = null
 	carried = false
