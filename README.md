@@ -7,8 +7,14 @@ Class Group: TU856
 Video:
 
 # Description of the project
-Vocabulary matching game, where the user picks up a card and matches to one of 3 Boxes before an enemy attacks the player / while preventing an attack.
-The user will learn vocabulary through recall and repetition 
+Card Escape is an XR vocabulary game for the Meta Quest that teaches everyday Irish words from a Dublin Bus trip (getting on, tapping your card, taking a seat, pressing the stop button, thanking the driver, getting off).
+
+Irish word cards drop on the floor around the player. The player picks them up with hand gestures and places them into the box with the matching meaning. Each word goes through a **Learn** stage (the box shows the Irish and the English), then a **Test** phase (the box shows only the English). After enough words are learned, a "**Boss**" phase asks the player to match a whole bus-trip sequence in order, with no mistakes.
+
+The game teaches through recall and repetition: you see a word with its translation, then have to recall it without help, then use it in context as part of a sequence. During the boss stage the player is placed inside a bus, so the sequence is practised in the setting it describes.
+
+To add mild pressure, enemies fly towards the player every round. If one reaches you, you lose your progress and go back to learning. A **POWER** card can be shot at an enemy to destroy it, and each hit earns a **freeze** that stops all enemies for a few seconds. All sound effects were recorded with my own voice, and the enemies play a warning note that rises in pitch as they get closer.
+
 # Instructions for use
 
 CARD ESCAPE
