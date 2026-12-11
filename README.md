@@ -71,13 +71,18 @@ Look around and pick up a card via gesture or keyboard & mouse and match it with
 **Start menu:** Godó Hands 3D button (button.tscn) used to displays PLAY and emits signal when pressed which starts the first round and removes the menu; the game instructions are also displays via text.
 
 # List of classes/assets in the project
-`game_manager.gd` - Self written (with AI assistance) 
-`box.gd` -  Self written 
-`card.gd` -  Self written (with AI assistance) 
-`xr_camera_3d.gd` - Modified from [Hands repo](https://github.com/skooter500/hands) 
-**`hand.gd`**  - Modified from [Hands repo](https://github.com/skooter500/hands) 
-
-- Hands Repo: https://github.com/skooter500/hands
+**`game_manager.gd/tscn`** - Self written (with AI assistance) 
+**`box.gd/tscn`** -  Self written 
+**`card.gd/tscn`** -  Self written (with AI assistance) 
+**`xr_camera_3d.gd`** - Modified from [Hands repo](https://github.com/skooter500/hands) 
+**`hand.gd`**  - Modified from [Hands repo](https://github.com/skooter500/hands)
+**`enemy.gd/tscn`** - Self written based on the lecture
+**`explosion.gd`** - Self written based on the explosion in [Alien Hordz](https://github.com/skooter500/adrift)
+**Bus** (CSG shapes in the main scene) - Self made 
+**`control.gd`** (crosshair) - Self written 
+**(`vc_whoosh.ogg`, `hit_click.ogg`, `hit_mxm3F.ogg`, `v_frezze.ogg`)** Sound effects - Self-recorded with my own voice excluding `piano_c.ogg` (warning note)
+**`bus_trip.json`** - Self written word list
+**Google Sans Flex font** - [Google Fonts](https://fonts.google.com/), OFL licence
 - Godot XR Hand Pose Detector
 - OpenXR hand tracking
 
@@ -105,7 +110,7 @@ Look around and pick up a card via gesture or keyboard & mouse and match it with
 
 # What I am most proud of in the assignment
 What i Like proud of most is the project accomplished what it set out to achieve, acquiring vocabulary of the target language. There were a few issues with how I expected something to work vs what the implication or
-the plausibility of the project but i am proud of the feel of the game.
+the plausibility of the project was but i am proud of the feel of the game.
 
 
 # What I learned
@@ -113,9 +118,10 @@ I learned VR can be a fun and exceptional way to learn being able use your whole
 - The Learn -> Test -> Loop forced the brain to recall each word and failures aided in adding repetition
 - Godot's difficulty to learn was surprisingly easier than expect
 - Godot's map editor is a great prototyping tool when you are running out of time
-- Recording sound effects myself was more effective than I thought
+- Recording sound effects with my own voice was more effective than I thought
 - The pitch rising as the enemies get closer oddly added a perfect fear factor
 - Better time management is needed, maybe sacrificing perfect functionality for a better look to the project
+- solidified manipulating objects with math
 
 # Proposal submitted earlier can go here:
 
