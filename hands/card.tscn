@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://de3xpdjajwk4o"]
 
 [ext_resource type="Script" uid="uid://draq61jyacwum" path="res://hands/card.gd" id="1_3xcol"]
+[ext_resource type="Texture2D" uid="uid://df1xbnpwdiue1" path="res://hands/Iridescent Futuristic Holographic Card Frame.png" id="2_8cr1t"]
 [ext_resource type="AudioStream" uid="uid://d36tdoehat24q" path="res://hands/vc_whoosh.ogg" id="2_ycgaq"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2sspw"]
+albedo_texture = ExtResource("2_8cr1t")
+uv1_triplanar = true
+
 [sub_resource type="BoxMesh" id="BoxMesh_lywru"]
+material = SubResource("StandardMaterial3D_2sspw")
 size = Vector3(0.188, 0.01, 0.238)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uv48x"]
