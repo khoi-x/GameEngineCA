@@ -6,13 +6,15 @@ extends Node3D
 @export var card_count := 8          # cards dropped each round
 @export var box_count := 3           # boxes shown at once
 @export var matches_to_advance := 1  # correct matches needed to finish a learn & test phase
+@export var bus: Node3D 
+@export var menu: Node3D        
 
 # where the row of boxes goes iva Marker3D
 @export var box_anchor: Node3D
 @export var box_spacing := 0.7
 
 # boss stage
-@export var words_before_boss := 2                            # words passed in TEST before the boss
+@export var words_before_boss := 2    #<----------               words passed in TEST before the boss
 @export var boss_sequence: Array[int] = [13, 11, 9, 14, 8, 19, 15]   # word ids, in order
 @export var sequence_label: Label3D                           # shows the sequence above the boxes
 
@@ -45,6 +47,7 @@ var round_boxes: Array = []    # spawned boxes, so leftovers can be cleared
 var round_id := 0              # goes up every round, so old card-drop loops know to stop
 var advancing := false         # true while waiting to start the next round/step
 var freeze_charges := 0        # earned by hitting an enemy with a power card, 1 per hit
+var started := false           # stops PLAY starting the game twice
 
 func _ready() -> void:
 	add_to_group("game_manager")   # so hand.gd can find the manager
@@ -54,8 +57,15 @@ func _ready() -> void:
 	print("Words loaded: ", words.size())
 	if sequence_label:
 		sequence_label.hide()
-	await get_tree().process_frame   # wait for the XR camera to have its real position
-	start_round()
+	if bus:
+		bus.hide()
+		
+# connected in the editor to the PLAY button's 
+func _on_play_button_value_changed(new_value: bool) -> void:
+	if new_value and not started:
+		started = true
+		menu.queue_free()
+		start_round()
 	
 
 func load_words(path: String) -> Array:
@@ -77,6 +87,8 @@ func start_round() -> void:
 	clear_boxes()
 	clear_enemies()
 	print("Phase: ", Phase.keys()[phase], "  learned: ", learned_count)
+	if bus:
+		bus.visible = phase == Phase.BOSS
 	spawn_enemy()
 	spawn_power_card()
 

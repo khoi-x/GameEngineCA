@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bx0gt7iuiw5mo" path="res://hands/enemy.tscn" id="23_i4n1a"]
 [ext_resource type="Script" uid="uid://ctk66g2gxdp7p" path="res://hands/game_manager.gd" id="24_2sspw"]
 [ext_resource type="PackedScene" uid="uid://cvusdes7myxq" path="res://hands/box.tscn" id="24_osuj2"]
+[ext_resource type="Material" uid="uid://beedfooaxfipd" path="res://CustomGRID.tres" id="24_x7nt5"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uv48x"]
 radius = 0.02
@@ -208,6 +209,27 @@ ambient_light_color = Color(1, 1, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_j2slj"]
 size = Vector3(1, 2.7664795, 4.918274)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pum8"]
+albedo_color = Color(0.050980393, 0.05882353, 0.09803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ji1kx"]
+albedo_color = Color(0.15294118, 0.2901961, 0.5058824, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bh3m6"]
+albedo_color = Color(0.050980393, 0.05882353, 0.09803922, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j2slj"]
+albedo_color = Color(0.15294118, 0.2901961, 0.5058824, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2sspw"]
+albedo_color = Color(1, 0.89411765, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uv48x"]
+albedo_color = Color(0.972549, 0.7882353, 0.38039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uapm8"]
+albedo_color = Color(0.96862745, 0.003921569, 0.003921569, 1)
+
 [node name="root" type="Node3D" unique_id=1496378130]
 
 [node name="content" type="Node3D" parent="." unique_id=351446812]
@@ -272,7 +294,36 @@ horizontal_alignment = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.396, 0.281, -0.71)
 text = "Godó HANDs"
 
-[node name="CardContent" type="Node3D" parent="." unique_id=95379156]
+[node name="Menu" type="Node3D" parent="." unique_id=95379156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9545358, -2.8355834)
+
+[node name="PlayButton" parent="Menu" unique_id=1492979313 instance=ExtResource("1_246bf")]
+transform = Transform3D(1.695, 0, 0, 0, 1.695, 0, 0, 0, 1.695, 0, 0, 0)
+
+[node name="Label3D" type="Label3D" parent="Menu/PlayButton" unique_id=513860311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+text = "PLAY
+"
+
+[node name="Instructions" type="Label3D" parent="Menu" unique_id=1581149408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4604528, 0, 0)
+billboard = 2
+text = "CARD ESCAPE
+Learn Irish words for a bus trip
+------------------------
+
+[PINCH] Gesture -> pick it card up
+Release the pinch to drop it
+-------------------------------------------
+Make a [FIST] to shoot the card you're holding
+------------------------------------------------------------
+Put each card in the box with the matching meaning!
+
+Enemies are coming!
+Shoot a POWER card at an enemy to destroy it
+Each hit earns a freeze: make a [PEACE SIGN]
+
+Touch PLAY to start"
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=811185315]
 
@@ -485,10 +536,12 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.33
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88323975, 0.4867859)
 shape = SubResource("BoxShape3D_j2slj")
 
-[node name="GameManager" type="Node3D" parent="." unique_id=1906479768 node_paths=PackedStringArray("box_anchor", "sequence_label", "enemy_spawn")]
+[node name="GameManager" type="Node3D" parent="." unique_id=1906479768 node_paths=PackedStringArray("bus", "menu", "box_anchor", "sequence_label", "enemy_spawn")]
 script = ExtResource("24_2sspw")
 card_scene = ExtResource("7_rno2n")
 box_scene = ExtResource("24_osuj2")
+bus = NodePath("../Bus")
+menu = NodePath("../Menu")
 box_anchor = NodePath("../BoxAnchor")
 box_spacing = 1.2
 sequence_label = NodePath("../SequenceLabel")
@@ -519,10 +572,404 @@ billboard = 1
 autowrap_mode = 2
 width = 800.0
 
+[node name="Bus" type="Node3D" parent="." unique_id=1130591749]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Bus" unique_id=541466251]
+
+[node name="Shell" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1047853347]
+transform = Transform3D(1.0686934, 0, 0, 0, -5.925802, 0, 0, 0, 1.0686934, 0.02352655, 0.9168117, -0.8441721)
+size = Vector3(4.257433, 0.60549927, 5.6855927)
+material = ExtResource("24_x7nt5")
+
+[node name="Inside" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=151665391]
+transform = Transform3D(4.2747116, 0, 0, 0, 2.653436, 0, 0, 0, 5.482442, 0.04648751, 1.0940567, -0.871442)
+operation = 2
+size = Vector3(1.0162029, 1.1484375, 1.062561)
+material = ExtResource("24_x7nt5")
+
+[node name="Left_Window1" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=237911744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3954215, 1.5077165, 0.48818535)
+operation = 2
+size = Vector3(0.61968994, 1, 1)
+
+[node name="Left_Window2" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=719296901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3901362, 1.4758875, -1.3034871)
+operation = 2
+size = Vector3(0.61968994, 1, 1)
+
+[node name="Left_Window3" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1506294358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4176106, 1.4942899, -3.0314698)
+operation = 2
+size = Vector3(0.61968994, 1, 1)
+
+[node name="Right_Window1" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1541230383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2969983, 1.490419, 0.50352275)
+operation = 2
+size = Vector3(0.61968994, 1, 1)
+
+[node name="Right_Window2" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=56124830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2969983, 1.490419, -1.3581502)
+operation = 2
+size = Vector3(0.61968994, 1, 1)
+
+[node name="Right_Window3" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=194664308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2969983, 1.490419, -2.9749565)
+operation = 2
+size = Vector3(0.61968994, 1, 1)
+
+[node name="Front_Window1" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=881920650]
+transform = Transform3D(-4.371139e-08, 0, 1.0777584, 0, 1, 0, -1, 0, -4.7110316e-08, 0.05056387, 1.5378125, -3.8965633)
+operation = 2
+size = Vector3(0.61968994, 1.4779053, 3.621582)
+
+[node name="Front_Window2" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=478085305]
+transform = Transform3D(-4.371139e-08, 0, 1.0777584, 0, 1, 0, -1, 0, -4.7110316e-08, 0.05056389, 1.8701794, 1.973139)
+operation = 2
+size = Vector3(1.4554596, 0.8131714, 3.621582)
+
+[node name="seat1" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=611184809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7688504, -0.36675012, -1.766974)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_6pum8")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat1" unique_id=1737954705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_ji1kx")
+
+[node name="seat2" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=336389679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7688504, -0.36675012, -2.689089)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat2" unique_id=1312451657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat3" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1937516254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7688504, -0.36675012, -0.766974)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat3" unique_id=320568939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat4" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=623335676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7688504, -0.36675012, 0.23302603)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat4" unique_id=2069594931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat5" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=197878650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7688504, -0.36675012, 1.233026)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat5" unique_id=1842791763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat6" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=631399675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8576998, -0.36675012, -1.766974)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat6" unique_id=1886672656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat7" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1218944846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8576998, -0.36675012, -2.766974)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat7" unique_id=757769441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat8" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1280325435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8576998, -0.36675012, -0.766974)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat8" unique_id=1012459856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat9" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1632774632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8576998, -0.36675012, 0.23302603)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat9" unique_id=839811364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="seat10" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1453181502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8576998, -0.36675012, 1.233026)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat10" unique_id=1406901115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="pole" type="CSGCylinder3D" parent="Bus/CSGCombiner3D" unique_id=318807586]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.501277, 1.3350923, -2.684112)
+radius = 0.103027344
+height = 2.9406738
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="pole2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D" unique_id=106533385]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.5733681, 1.3350923, -2.75101)
+radius = 0.103027344
+height = 2.9406738
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="pole3" type="CSGCylinder3D" parent="Bus/CSGCombiner3D" unique_id=480288343]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.5930053, 1.3350923, -0.7685677)
+radius = 0.103027344
+height = 2.9406738
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="pole4" type="CSGCylinder3D" parent="Bus/CSGCombiner3D" unique_id=794864689]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.501277, 1.3350923, -0.77616966)
+radius = 0.103027344
+height = 2.9406738
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="pole5" type="CSGCylinder3D" parent="Bus/CSGCombiner3D" unique_id=1352369417]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.5852032, 1.3350923, 1.2245126)
+radius = 0.103027344
+height = 2.9406738
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="pole6" type="CSGCylinder3D" parent="Bus/CSGCombiner3D" unique_id=10297456]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.501277, 1.3350923, 1.225811)
+radius = 0.103027344
+height = 2.9406738
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead1" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=907900606]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.8030527, -0.012626097, -2.6822577)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead1" unique_id=281480992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead1" unique_id=887162803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead2" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1542900265]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.8030527, -0.012626097, -1.7626668)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead2" unique_id=942061350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead2" unique_id=1054561743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead3" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=293328390]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.8030527, -0.012626097, -0.76812285)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead3" unique_id=1175307181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead3" unique_id=1920682085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead4" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=7298897]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.8030527, -0.012626097, 0.24117726)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead4" unique_id=1532478873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead4" unique_id=1690119220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead5" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1571097051]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.8030527, -0.012626097, 1.2302247)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead5" unique_id=1810369192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead5" unique_id=879383908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead6" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=161836082]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, -1.8030527, -0.012626097, 0.24117726)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead6" unique_id=2116205470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead6" unique_id=1436873337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead7" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=2088337367]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.8929757, -0.012626097, 0.24117726)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead7" unique_id=1894015431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead7" unique_id=1908841992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead8" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1299233084]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.8929757, -0.012626097, 1.2405593)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead8" unique_id=1019652818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead8" unique_id=1717634020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead9" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=2043635055]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.8929757, -0.012626097, -0.76541513)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead9" unique_id=961364595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead9" unique_id=253288015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead10" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=320385637]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.8929757, -0.012626097, -1.7557511)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead10" unique_id=1657151633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead10" unique_id=1955793067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="Seathead11" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=513815121]
+transform = Transform3D(0.20837854, 0, 0, 0, 1, 0, 0, 0, 0.20015049, 1.8929757, -0.012626097, -2.7506373)
+size = Vector3(2.2994385, 0.016540527, 0.083984375)
+material = SubResource("StandardMaterial3D_uv48x")
+
+[node name="seatTop1" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead11" unique_id=1724609093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.135315, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seatTop2" type="CSGCylinder3D" parent="Bus/CSGCombiner3D/Seathead11" unique_id=27799845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1306586, -0.05483897, -0.009264946)
+radius = 0.103027344
+height = 0.13555908
+material = SubResource("StandardMaterial3D_2sspw")
+
+[node name="seat11" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1665042186]
+transform = Transform3D(6.3629155, 0, 0, 0, 1, 0, 0, 0, 1, 0.0021150112, -0.36675012, 2.1760063)
+size = Vector3(0.663208, 0.5551758, 0.19506836)
+material = SubResource("StandardMaterial3D_bh3m6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Bus/CSGCombiner3D/seat11" unique_id=1105837303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00044250488, -0.17226535, -0.22454834)
+size = Vector3(0.65530396, 0.19335938, 0.5509033)
+material = SubResource("StandardMaterial3D_j2slj")
+
+[node name="StopButton" type="CSGBox3D" parent="Bus/CSGCombiner3D" unique_id=1625526087]
+transform = Transform3D(0.38393933, 0, 0, 0, 1, 0, 0, 0, 1, 1.5776927, 1.4635518, -2.731383)
+size = Vector3(0.10586548, 0.15332031, 0.05126953)
+material = SubResource("StandardMaterial3D_uapm8")
+
 [connection signal="value_changed" from="content/record" to="content/recieve_signals" method="_on_record_value_changed"]
 [connection signal="value_changed" from="content/play" to="content/recieve_signals" method="_on_play_value_changed"]
 [connection signal="value_changed" from="content/on_off" to="content/recieve_signals" method="_on_button_1_value_changed"]
 [connection signal="value_changed" from="content/toggle" to="content/recieve_signals" method="_on_button_2_value_changed"]
+[connection signal="value_changed" from="Menu/PlayButton" to="GameManager" method="_on_play_button_value_changed"]
 [connection signal="pose_ended" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_ended"]
 [connection signal="pose_started" from="XROrigin3D/left/HandPoseDetector" to="XROrigin3D/left" method="_on_hand_pose_detector_pose_started"]
 [connection signal="pose_ended" from="XROrigin3D/right/HandPoseDetector" to="XROrigin3D/right" method="_on_hand_pose_detector_pose_ended"]
