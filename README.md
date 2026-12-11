@@ -3,7 +3,7 @@ Student Number: A00085105
 
 Class Group: TU856
 
-Video: tbd before 11:59pm
+Video: https://youtu.be/-pTQTFVKhzk
 
 # Description of the project
 Card Escape is an XR vocabulary game for the Meta Quest that teaches everyday Irish words from a Dublin Bus trip (getting on, tapping your card, taking a seat, pressing the stop button, thanking the driver, getting off).
