@@ -46,6 +46,13 @@ the plausibility of the project but i am proud of the feel of the game.
 
 
 # What I learned
+I learned VR can be a fun and exceptional way to learn being able use your whole body to achieve a goal can feel more immersive and give the feeling of manipulating reality with you hands.
+- The Learn -> Test -> Loop forced the brain to recall each word and failures aided in adding repetition
+- Godot's difficulty to learn was surprisingly easier than expect
+- Godot's map editor is a great prototyping tool when you are running out of time
+- Recording sound effects myself was more effective than I thought
+- The pitch rising as the enemies get closer oddly added a perfect fear factor
+- Better time management is needed, maybe sacrificing perfect functionality for a better look to the project
 
 # Proposal submitted earlier can go here:
 
