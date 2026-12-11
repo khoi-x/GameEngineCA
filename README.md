@@ -19,13 +19,13 @@ To add mild pressure, enemies fly towards the player every round. If one reaches
 
 CARD ESCAPE
 Learn Irish words for a bus trip
-------------------------------------------------------------
+
 
 PINCH Gesture -> pick it card up
 Release the pinch to drop it
-------------------------------------------------------------
+
 Make a FIST to shoot the card you're holding
-------------------------------------------------------------
+
 Put each card in the box with the matching meaning!
 
 Enemies are coming!
