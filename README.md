@@ -16,7 +16,9 @@ Spawns cards with images/words to the floor that the user has to match with one 
 # List of classes/assets in the project
 Card Class
 
-Hands Repo: https://github.com/skooter500/hands
+- Hands Repo: https://github.com/skooter500/hands
+- Godot XR Hand Pose Detector
+- OpenXR hand tracking
 
 # References
 - Hands Repo: https://github.com/skooter500/hands
