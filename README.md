@@ -36,7 +36,19 @@ initial - Read instruction and select play
 Cards spawn from above with 8 shuffled word cards; 3 of these word cards appear as boxes that must be matched with the fallen cards.
 The user can either gesture a pitch to "summon" the card to them or collide with it using VR hands.
 when a card is pinched or collided with, it allows the player to be able to shoot using a Fist gesture. Using this combo you can shot the cards into the Boxes.
-If the card does not match then the 
+If the card does not match then the boxes words then it flashes red and plays a sound effect, but if the card does match then you move to the next phase.
+Phases: LEARN -> TEST - > REPEAT (n) Times -> Testing Rounding
+The Phases above show where the player starts and their entire learning gameplay loop.
+The difference between the LEARN and TEST phases is, in the learning phase the boxes display the answer; all the user has to do is pick up the card and match it before enemies reach them.
+Testing phase the the cards boxes remove their Irish word and you must match the Irish card to the English on the box. Upon completing LEARN & TEST phase the player is sent to a
+testing round where predetermined words are listed and the player must get each one correctly or they will be sent back to the start of the game loop. The goal is to defeat that stage.
+Text above boxes will be displayed letting the player what they need to answer next; no assistance is given.
+
+Lastly
+The user gets POWER cards, these cards help them deal with enemies approaching the player.
+The enemies move towards the player and play a sound when they get close; if they reach your location then it's game over.
+Power card, when shot it destroys enemies if the player destroys an enemy they get a freeze stack to help player stop the enemies from approaching.
+If the player has a freeze point they can use the PEACE SIGN gesture to freeze all enemies
 
 # List of classes/assets in the project
  - Card Class
