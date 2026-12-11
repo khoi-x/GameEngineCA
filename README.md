@@ -1,3 +1,4 @@
+<img width="1919" height="1079" alt="Screenshot 2026-12-11 191848" src="https://github.com/user-attachments/assets/5c1a564f-03da-4abd-be1d-ef42663cd98e" />
 
 # Card Escape
 Student Number: A00085105
@@ -23,10 +24,16 @@ CARD ESCAPE
 **In VR (hand tracking):**
 - Look at a card: **a white dot in the centre of your view shows what you are aiming at**.
 - **INDEX PINCH** to pick up the card you are **LOOKING AT**, and release the pinch to drop it.
+- <img width="1919" height="1079" alt="Screenshot 2026-12-11 191950" src="https://github.com/user-attachments/assets/ff7f8910-9188-40a4-a3b1-27b996aa5b21" />
+
 - You can also grab a card by touching it with your fingertip.
 - Shoot/Carry the card into the box with the matching word.
 - Make a **FIST** to shoot the card you are holding.
+- <img width="1919" height="1079" alt="Screenshot 2026-12-11 192018" src="https://github.com/user-attachments/assets/cc447a68-f547-4f49-93ff-2eec8fc70cad" />
+
 - Make a **PEACE SIGN** to freeze all enemies (needs a freeze charge, see below).
+- <img width="1919" height="1079" alt="Screenshot 2026-12-11 191848" src="https://github.com/user-attachments/assets/63dea797-4d78-4b0c-a96d-f61f1d081d49" />
+
 
 **On desktop (keyboard and mouse):**
 - Hold **right mouse button** and move the mouse to look around.
