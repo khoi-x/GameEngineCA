@@ -14,7 +14,7 @@ extends Node3D
 @export var box_spacing := 0.7
 
 # boss stage
-@export var words_before_boss := 2    #<----------               words passed in TEST before the boss
+@export var words_before_boss := 4    #<----------               words passed in TEST before the boss
 @export var boss_sequence: Array[int] = [13, 11, 9, 14, 8, 19, 15]   # word ids, in order
 @export var sequence_label: Label3D                           # shows the sequence above the boxes
 
