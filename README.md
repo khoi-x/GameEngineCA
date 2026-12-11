@@ -22,6 +22,9 @@ Hands Repo: https://github.com/skooter500/hands
 Hands Repo: https://github.com/skooter500/hands
 
 # What I am most proud of in the assignment
+What i Like proud of most is the project accomplished what it set out to achieve, acquiring vocabulary of the target language. There were a few issues with how I expected something to work vs what the implication or
+the plausibility of the project but i am proud of the feel of the game.
+
 
 # What I learned
 
