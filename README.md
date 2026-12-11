@@ -1,5 +1,3 @@
-<img width="1919" height="1079" alt="Screenshot 2026-12-11 191848" src="https://github.com/user-attachments/assets/5c1a564f-03da-4abd-be1d-ef42663cd98e" />
-
 # Card Escape
 Student Number: A00085105
 
