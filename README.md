@@ -15,16 +15,16 @@ CARD ESCAPE
 Learn Irish words for a bus trip
 ------------------------------------------------------------
 
-[PINCH] Gesture -> pick it card up
+PINCH Gesture -> pick it card up
 Release the pinch to drop it
 ------------------------------------------------------------
-Make a [FIST] to shoot the card you're holding
+Make a FIST to shoot the card you're holding
 ------------------------------------------------------------
 Put each card in the box with the matching meaning!
 
 Enemies are coming!
 Shoot a POWER card at an enemy to destroy it
-Each hit earns a freeze: make a [PEACE SIGN]
+Each hit earns a freeze: make a PEACE SIGN
 -->TEST Round after  4 correct words!<--
 
 Touch PLAY to start
