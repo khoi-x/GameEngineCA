@@ -10,11 +10,38 @@ Video:
 Vocabulary matching game, where the user picks up a card and matches to one of 3 Boxes before an enemy attacks the player / while preventing an attack.
 The user will learn vocabulary through recall and repetition 
 # Instructions for use
+
+CARD ESCAPE
+Learn Irish words for a bus trip
+------------------------------------------------------------
+
+[PINCH] Gesture -> pick it card up
+Release the pinch to drop it
+------------------------------------------------------------
+Make a [FIST] to shoot the card you're holding
+------------------------------------------------------------
+Put each card in the box with the matching meaning!
+
+Enemies are coming!
+Shoot a POWER card at an enemy to destroy it
+Each hit earns a freeze: make a [PEACE SIGN]
+-->TEST Round after  4 correct words!<--
+
+Touch PLAY to start
+
 Look around and pick up a card via gesture or keyboard & mouse and match it with the correct word
 # How it works
-Spawns cards with images/words to the floor that the user has to match with one of the boxes with images. Potentially with extra "power" cards to e.g. freeze the enemy
+Spawns cards with images/words to the floor that the user has to match with one of the boxes with images. 
+initial - Read instruction and select play
+Cards spawn from above with 8 shuffled word cards; 3 of these word cards appear as boxes that must be matched with the fallen cards.
+The user can either gesture a pitch to "summon" the card to them or collide with it using VR hands.
+when a card is pinched or collided with, it allows the player to be able to shoot using a Fist gesture. Using this combo you can shot the cards into the Boxes.
+If the card does not match then the 
+
 # List of classes/assets in the project
-Card Class
+ - Card Class
+ - WordBox
+ - Holobutton
 
 - Hands Repo: https://github.com/skooter500/hands
 - Godot XR Hand Pose Detector
