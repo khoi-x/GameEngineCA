@@ -18,20 +18,22 @@ To add mild pressure, enemies fly towards the player every round. If one reaches
 # Instructions for use
 
 CARD ESCAPE
-Learn Irish words for a bus trip
+**Starting:** a menu in front of you explains the gestures. Touch **PLAY** with your fingertip (or aim at it and press **Space** on desktop) to start.
 
+**In VR (hand tracking):**
+- Look at a card: a white dot in the centre of your view shows what you are aiming at.
+- **Index pinch** to pick up the card you are looking at, and release the pinch to drop it.
+- You can also grab a card by touching it with your fingertip.
+- Carry the card into the box with the matching word.
+- Make a **fist** to shoot the card you are holding.
+- Make a **peace sign** to freeze all enemies (needs a freeze charge, see below).
 
-PINCH Gesture -> pick it card up
-Release the pinch to drop it
-
-Make a FIST to shoot the card you're holding
-
-Put each card in the box with the matching meaning!
-
-Enemies are coming!
-Shoot a POWER card at an enemy to destroy it
-Each hit earns a freeze: make a PEACE SIGN
--->TEST Round after  4 correct words!<--
+**On desktop (keyboard and mouse):**
+- Hold **right mouse button** and move the mouse to look around.
+- Hold **Space** to pick up the card under the crosshair, and release to drop it.
+- Press the **shoot** key to fire the held card. 
+- Press **F** to freeze
+  ( tbd - need imahes; showing signs)
 
 Touch PLAY to start
 
