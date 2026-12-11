@@ -21,19 +21,19 @@ CARD ESCAPE
 **Starting:** a menu in front of you explains the gestures. Touch **PLAY** with your fingertip (or aim at it and press **Space** on desktop) to start.
 
 **In VR (hand tracking):**
-- Look at a card: a white dot in the centre of your view shows what you are aiming at.
-- **Index pinch** to pick up the card you are looking at, and release the pinch to drop it.
+- Look at a card: **a white dot in the centre of your view shows what you are aiming at**.
+- **INDEX PINCH** to pick up the card you are **LOOKING AT**, and release the pinch to drop it.
 - You can also grab a card by touching it with your fingertip.
-- Carry the card into the box with the matching word.
-- Make a **fist** to shoot the card you are holding.
-- Make a **peace sign** to freeze all enemies (needs a freeze charge, see below).
+- Shoot/Carry the card into the box with the matching word.
+- Make a **FIST** to shoot the card you are holding.
+- Make a **PEACE SIGN** to freeze all enemies (needs a freeze charge, see below).
 
 **On desktop (keyboard and mouse):**
 - Hold **right mouse button** and move the mouse to look around.
 - Hold **Space** to pick up the card under the crosshair, and release to drop it.
-- Press the **shoot** key to fire the held card. 
+- Press the **left mouse button** key to fire the held card. 
 - Press **F** to freeze
-  ( tbd - need imahes; showing signs)
+  ( tbd - need imahes; showing gestures)
 
 Touch PLAY to start
 
