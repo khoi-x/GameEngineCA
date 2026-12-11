@@ -2,5 +2,5 @@
 
 [resource]
 transparency = 1
-albedo_color = Color(0.4509804, 0.49019608, 0.54901963, 0.4745098)
+albedo_color = Color(0.42352942, 0.45882353, 0.50980395, 0.78431374)
 uv1_triplanar = true

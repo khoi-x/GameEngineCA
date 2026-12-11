@@ -295,24 +295,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.396, 0.281, -0.71)
 text = "Godó HANDs"
 
 [node name="Menu" type="Node3D" parent="." unique_id=95379156]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9545358, -2.8355834)
+transform = Transform3D(7.968801, 0, 0, 0, 5.4537997, 0, 0, 0, 1, 0, 0.9545358, -2.8355834)
 
 [node name="PlayButton" parent="Menu" unique_id=1492979313 instance=ExtResource("1_246bf")]
 transform = Transform3D(1.695, 0, 0, 0, 1.695, 0, 0, 0, 1.695, 0, 0, 0)
 
 [node name="Label3D" type="Label3D" parent="Menu/PlayButton" unique_id=513860311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08345878)
+pixel_size = 0.0011
 text = "PLAY
 "
 
 [node name="Instructions" type="Label3D" parent="Menu" unique_id=1581149408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4604528, 0, 0)
+transform = Transform3D(0.29742536, 0, 0, 0, 0.46578538, 0, 0, 0, 0.8167012, 0.66824794, 0, -1.2124279)
 billboard = 2
 text = "CARD ESCAPE
 Learn Irish words for a bus trip
 ------------------------
 
-[PINCH] Gesture -> pick it card up
+[PINCH] Gesture -> pick it card up ( from afar)
 Release the pinch to drop it
 -------------------------------------------
 Make a [FIST] to shoot the card you're holding
@@ -574,6 +575,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.643279, -2.9300084)
 billboard = 1
 autowrap_mode = 2
 width = 800.0
+
+[node name="GameInstructions" type="Label3D" parent="." unique_id=1565289195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.582041, -2.8355834)
+text = "MATCH A CARD!"
 
 [node name="Bus" type="Node3D" parent="." unique_id=1130591749]
 
