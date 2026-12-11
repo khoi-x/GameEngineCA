@@ -43,32 +43,39 @@ CARD ESCAPE
   ( tbd - need imahes; showing gestures)
 
 Touch PLAY to start
+<img width="1919" height="1079" alt="Screenshot 2026-12-11 200628" src="https://github.com/user-attachments/assets/b5a15212-1c46-4d81-b054-07867fc5903f" />
+
+
 
 Look around and pick up a card via gesture or keyboard & mouse and match it with the correct word
 # How it works
-Spawns cards with images/words to the floor that the user has to match with one of the boxes with images. 
-initial - Read instruction and select play
-Cards spawn from above with 8 shuffled word cards; 3 of these word cards appear as boxes that must be matched with the fallen cards.
-The user can either gesture a pitch to "summon" the card to them or collide with it using VR hands.
-when a card is pinched or collided with, it allows the player to be able to shoot using a Fist gesture. Using this combo you can shot the cards into the Boxes.
-If the card does not match then the boxes words then it flashes red and plays a sound effect, but if the card does match then you move to the next phase.
-Phases: LEARN -> TEST - > REPEAT (n) Times -> Testing Rounding
-The Phases above show where the player starts and their entire learning gameplay loop.
-The difference between the LEARN and TEST phases is, in the learning phase the boxes display the answer; all the user has to do is pick up the card and match it before enemies reach them.
-Testing phase the the cards boxes remove their Irish word and you must match the Irish card to the English on the box. Upon completing LEARN & TEST phase the player is sent to a
-testing round where predetermined words are listed and the player must get each one correctly or they will be sent back to the start of the game loop. The goal is to defeat that stage.
-Text above boxes will be displayed letting the player what they need to answer next; no assistance is given.
+**Game loop:**
+1. **Learn:** 8 Irish cards drop around you. 3 boxes show an Irish word and its English meaning. Match one.
+2. **Test:** the same cards return, but the box now shows only the English. Find the Irish card you just learned.
+3. **Boss:** after 8 learned words, you are placed inside a bus and a sequence appears above the boxes (e.g. *get up -> press -> stop button -> walk -> stairs -> thank you -> get off*). Match each word in order. One mistake sends you back to the Learn stage.
 
-Lastly
-The user gets POWER cards, these cards help them deal with enemies approaching the player.
-The enemies move towards the player and play a sound when they get close; if they reach your location then it's game over.
-Power card, when shot it destroys enemies if the player destroys an enemy they get a freeze stack to help player stop the enemies from approaching.
-If the player has a freeze point they can use the PEACE SIGN gesture to freeze all enemies
+**Enemies and powers:**
+- Every round, enemies fly towards you from around the room. If one reaches you, you go back to the Learn stage. A rising warning note plays as they get close.
+- A **POWER** card appears on the floor under you. Pick it up and shoot it (fist) at an enemy to destroy it. A new POWER card appears 2 seconds after it is used.
+- Each enemy destroyed with a POWER card gives you one **freeze charge**. Make a **peace sign** to use a charge and freeze all enemies for 5 seconds.
+
+
+**GameManager (game_manager.gd):** Runs the game loop across three phases using an enum (LEARN, TEST, BOSS) that repeats LEARN -> TEST n times before advancing to the BOSS stage. In each round, it picks 8 shuffled word cards to drop/spawn onto the floor in a ring around the player and spawns 3 matching target boxes (with images/prompts) in a row at a Marker3D (BoxAnchor).
+
+**Boxes (box.gd):** Area3D targets that detect incoming cards via body_entered, compare the card's word_id with their own, and emit an answered signal to the GameManager. A correct match flashes the box green, plays a sound, and progresses the round, while a mismatch flashes red with an error sound.
+
+**Cards (card.gd):** RigidBody3D objects displaying word/image prompts that spawn from above onto the floor. While carried, they switch to kinematic mode and smoothly follow the player's hand or crosshair; when released or shot, they retain their throw velocity.
+
+**Words:** Stored in bus_trip.json, where each entry contains an id, irish, english, category, and difficulty (extra are features for future use). The GameManager loads this file using FileAccess and JSON.parse_string().
+
+**Start menu:** Godó Hands 3D button (button.tscn) used to displays PLAY and emits signal when pressed which starts the first round and removes the menu; the game instructions are also displays via text.
 
 # List of classes/assets in the project
- - Card Class
- - WordBox
- - Holobutton
+`game_manager.gd` - Self written (with AI assistance) 
+`box.gd` -  Self written 
+`card.gd` -  Self written (with AI assistance) 
+`xr_camera_3d.gd` - Modified from [Hands repo](https://github.com/skooter500/hands) 
+**`hand.gd`**  - Modified from [Hands repo](https://github.com/skooter500/hands) 
 
 - Hands Repo: https://github.com/skooter500/hands
 - Godot XR Hand Pose Detector
