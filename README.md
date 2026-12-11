@@ -19,7 +19,26 @@ Card Class
 Hands Repo: https://github.com/skooter500/hands
 
 # References
-Hands Repo: https://github.com/skooter500/hands
+- Hands Repo: https://github.com/skooter500/hands
+- Godot XR Hand Pose Detector: https://github.com/Malcolmnixon/GodotXRHandPoseDetector (withs hands)
+- OpenXR hand tracking: https://docs.godotengine.org/en/stable/tutorials/xr/openxr_hand_tracking.html
+- Ray-casting: https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html
+- Vector math: https://docs.godotengine.org/en/stable/tutorials/math/vector_math.html
+- RigidBody3D: https://docs.godotengine.org/en/stable/classes/class_rigidbody3d.html
+- Area3D: https://docs.godotengine.org/en/stable/classes/class_area3d.html
+- Signals: https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html
+- Groups: https://docs.godotengine.org/en/stable/tutorials/scripting/groups.html
+- Nodes and scene instances: https://docs.godotengine.org/en/stable/tutorials/scripting/nodes_and_scene_instances.html
+- FileAccess: https://docs.godotengine.org/en/stable/classes/class_fileaccess.html
+- JSON: https://docs.godotengine.org/en/stable/classes/class_json.html
+- Tween: https://docs.godotengine.org/en/stable/classes/class_tween.html
+- GDScript reference: https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html
+- Label3D: https://docs.godotengine.org/en/stable/classes/class_label3d.html
+- Alien Hordz: https://github.com/skooter500/adrift
+- CharacterBody3D: https://docs.godotengine.org/en/stable/classes/class_characterbody3d.html
+- GPUParticles3D: https://docs.godotengine.org/en/stable/classes/class_gpuparticles3d.html
+- AudioStreamPlayer3D: https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer3d.html
+- CSG (prototyping with CSG): https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html
 
 # What I am most proud of in the assignment
 What i Like proud of most is the project accomplished what it set out to achieve, acquiring vocabulary of the target language. There were a few issues with how I expected something to work vs what the implication or
